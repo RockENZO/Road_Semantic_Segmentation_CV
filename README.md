@@ -52,6 +52,7 @@ pip install -r requirements.txt
 
 3. **Evaluate**
    - Evaluation uses mean Intersection over Union (mIoU) as the primary metric.
+   - The main notebook checks that selection images and labels have matching filenames, then scores masks from a fresh temporary directory for each evaluation. Only masks from a new best score are exported to `grey/` and `color/`.
    - Results and predictions are saved in the `result/` subfolders.
 
 ## Results and evaluation scope
