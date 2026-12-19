@@ -22,6 +22,7 @@ pip install -r requirements.txt
 ├── segmentation-2025.ipynb          # Main notebook (all experiments consolidated)
 ├── requirements.txt                  # Python dependencies
 ├── Final_Report.pdf                  # Detailed report with ablation studies
+├── tests/                            # CPU unit tests for notebook evaluation and loss cells
 ├── seg_data/
 │   ├── training/image/               # Training images
 │   ├── training/label/               # Training labels
@@ -54,6 +55,13 @@ pip install -r requirements.txt
    - Evaluation uses mean Intersection over Union (mIoU) as the primary metric.
    - The main notebook checks that selection images and labels have matching filenames, then scores masks from a fresh temporary directory for each evaluation. Only masks from a new best score are exported to `grey/` and `color/`.
    - Results and predictions are saved in the `result/` subfolders.
+
+4. **Losses**
+   - Cross-entropy is the active criterion. The optional Dice, Focal and Hybrid (CE + Dice) losses in the main notebook leave out pixels labeled `255` (unlabeled), which appear in 145 of the 150 training labels.
+   - The notebooks under `result/` are kept as historical records and still contain the earlier Dice loss, which raises `Class values must be smaller than num_classes` on these labels. Use the main notebook's loss cell when rerunning a hybrid-loss experiment.
+
+5. **Test**
+   - `python -m unittest discover -s tests -v` runs small generated CPU cases (no dataset, GPU or training needed). CI runs the same command.
 
 ## Results and evaluation scope
 
